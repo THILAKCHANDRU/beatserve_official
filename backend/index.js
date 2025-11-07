@@ -5,9 +5,11 @@ const mongoose = require("mongoose");
 const express = require("express");
 const app = express();
 const cors = require("cors");
+const userAuthRoutes = require("./routes/userauth");
 
 app.use(cors());
 app.use(express.json());
+app.use("/userauth",userAuthRoutes)
 
 mongoose
   .connect(process.env.MONGODB_URI)
